@@ -27,7 +27,7 @@ export const services: Service[] = [
     line: "Internal systems shaped around how your business really runs: approvals, stock, billing, reports.",
     tech: "Laravel, Node.js, Python, .NET",
     image: "service-custom-software",
-    alt: "A warehouse supervisor checking stock on a rugged tablet between tall shelves of cartons",
+    alt: "A developer at two monitors in a bright open office, code on one screen and a system diagram on the other",
   },
   {
     no: "03",
@@ -36,7 +36,7 @@ export const services: Service[] = [
     line: "iOS and Android apps from one codebase, that keep working when the signal drops.",
     tech: "React Native, Flutter, Swift, Kotlin",
     image: "service-mobile",
-    alt: "A hand holding a smartphone inside a moving auto-rickshaw, the street outside blurred",
+    alt: "A developer testing an app on a phone beside a laptop showing app screens, more phones charging on the desk",
   },
   {
     no: "04",
@@ -266,7 +266,7 @@ export const crmPlans = [
 ];
 
 export const industryImages: Record<string, { image: string; alt: string }> = {
-  "Real estate and construction": { image: "industry-real-estate", alt: "A residential tower under construction at golden hour, a tower crane beside it" },
+  "Real estate and construction": { image: "industry-real-estate", alt: "A glass residential tower under construction above a city skyline, two tower cranes beside it" },
   "Retail and e-commerce": { image: "industry-retail", alt: "A customer paying by scanning a QR code at the counter of a clothing store" },
   Healthcare: { image: "industry-healthcare", alt: "The reception of a clinic, a receptionist at the desk and a patient waiting" },
   Education: { image: "industry-education", alt: "Students walking along a college corridor between classes" },

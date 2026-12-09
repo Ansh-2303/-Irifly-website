@@ -194,7 +194,7 @@ export default function Home() {
             </p>
             <Photo
               name="industry-real-estate"
-              alt="A residential tower under construction at golden hour, a tower crane beside it"
+              alt="A glass residential tower under construction above a city skyline, two tower cranes beside it"
               sizes="(min-width: 1024px) 500px, calc(100vw - 4rem)"
               className="mt-10"
             />
