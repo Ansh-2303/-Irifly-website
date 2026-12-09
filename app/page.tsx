@@ -12,6 +12,7 @@ import { crmFacts, industries, techSummary } from "@/lib/content";
 import { site } from "@/lib/site";
 import { btnPrimary, btnSecondary, btnSecondaryOnInk } from "@/lib/ui";
 import { Rule } from "@/components/Rule";
+import { TechColumns } from "@/components/TechColumns";
 
 
 const heroWide = imageSet("hero-workspace");
@@ -168,17 +169,9 @@ export default function Home() {
               the ones we use in production.
             </p>
           </div>
-          <dl className="reveal-rows mt-12 grid gap-x-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12">
-            {techSummary.map(([cat, list], i) => (
-              <div
-                key={cat}
-                className={`border-t border-line py-6 lg:col-span-5 ${i % 2 === 1 ? "lg:col-start-8" : ""}`}
-              >
-                <dt className="font-display text-lg font-semibold text-ink">{cat}</dt>
-                <dd className="mt-2">{list}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-12 lg:mt-16">
+            <TechColumns />
+          </div>
           <p className="mt-10">
             <Link href="/tech-stack/" className="link">
               When we reach for each one

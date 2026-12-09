@@ -298,6 +298,56 @@
   .process-swimmer, .process-fill, .process-fish, .process-bird, .process-node, .process-step > * { transition: none !important; }
 }
 
+/* ---------- Tech stack: a tilted wall of endless vertical columns ---------- */
+.tech-wall { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin-inline: -2rem; padding-inline: 2rem; }
+.tech-wall::-webkit-scrollbar { display: none; }
+.tech-wall-inner { display: grid; grid-auto-flow: column; grid-auto-columns: 10.5rem; gap: 0.75rem; }
+.tech-col { min-width: 0; }
+.tech-col-label { position: relative; z-index: 1; margin-bottom: 0.6rem; padding: 0.4rem 0.7rem; border-radius: 1.3rem;
+  background: var(--color-ink); color: #fff; font-family: var(--font-display); font-size: 0.8125rem; font-weight: 600;
+  line-height: 1.15; text-align: center; min-height: 2.6rem; display: flex; align-items: center; justify-content: center; }
+.tech-col:nth-child(even) .tech-col-label { background: var(--color-blue); }
+.tech-col-window { position: relative; height: 17rem; overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+.tech-col-list { display: flex; flex-direction: column; gap: 0.5rem; padding-bottom: 0.5rem; }
+.tech-pill { display: flex; align-items: center; gap: 0.55rem; min-height: 2.6rem; padding: 0.45rem 0.8rem;
+  border-radius: 999px; background: var(--color-paper); border: 1px solid var(--color-line);
+  font-size: 0.8125rem; line-height: 1.2; font-weight: 500; color: var(--color-ink); min-width: 0; overflow-wrap: anywhere;
+  transition: border-color 200ms, box-shadow 200ms, transform 200ms var(--ease-out-quart); }
+.tech-pill--text { justify-content: center; text-align: center; }
+.tech-pill:hover { border-color: var(--brand, var(--color-blue)); box-shadow: 0 8px 18px -10px rgb(12 27 46 / 0.3); transform: scale(1.04); }
+.tech-pill-logo { flex: none; width: 1.05rem; height: 1.05rem; fill: var(--brand); }
+.tech-col-copy { display: none; }
+.tech-pause { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; border: 1px solid var(--color-field);
+  padding: 0.3rem 0.85rem; font-size: var(--text-xs); color: var(--color-ink); transition: border-color 150ms; }
+.tech-pause:hover { border-color: var(--color-ink); }
+
+/* Desktop: all ten columns in one row, set at an angle like a poster on a wall */
+@media (width >= 64rem) {
+  .tech-wall { overflow: hidden; margin-inline: 0; padding: 2.5rem 0 1rem; perspective: 1600px;
+    mask-image: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transparent); }
+  .tech-wall-inner { grid-auto-columns: minmax(0, 1fr); gap: 0.6rem; transform-origin: 50% 40%;
+    transform: rotateX(12deg) rotateZ(-4deg) scale(0.93); }
+  .tech-col:nth-child(odd) { margin-top: 1.5rem; }
+  .tech-col-window { height: 19rem; }
+  .tech-pill { padding-inline: 0.85rem; font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-col-copy { display: flex; }
+  .tech-col-track { animation: tech-up var(--dur, 24s) linear infinite; }
+  .tech-col-track--down { animation-name: tech-down; }
+  .tech-col:hover .tech-col-track, .tech-cols[data-paused="true"] .tech-col-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-col-window { height: auto; mask-image: none; -webkit-mask-image: none; }
+  .tech-pause { display: none; }
+}
+@keyframes tech-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes tech-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
 /* ---------- Logo motif: line-drawn bird and shoal ---------- */
 .shoal-bird, .shoal-fish {
   stroke-width: 1.5;
