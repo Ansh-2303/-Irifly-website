@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-ink: #0c1b2e;
+  --color-slate: #4a5a6b;
+  --color-mist: #f2f6f9;
+  --color-paper: #ffffff;
+  --color-line: #dce4eb;
+  --color-field: #768797; /* input borders, 3.4:1 on Mist */
+  --color-blue: #006bbf; /* sampled from the logo, 5.6:1 on Paper */
+  --color-blue-deep: #00569a; /* button hover */
+  --color-sky: #00beaf; /* the logo's teal: decoration on light; text and focus on Ink only */
+  --color-fog: #c5d1dc; /* body text on Ink */
+  --color-error: #b3261e;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+
+  /* 1.25 scale from 17 px */
+  --text-xs: 0.875rem; /* 14 */
+  --text-xs--line-height: 1.5;
+  --text-base: 1.0625rem; /* 17 */
+  --text-base--line-height: 1.6;
+  --text-lg: 1.3125rem; /* 21 */
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.6875rem; /* 27 */
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.0625rem; /* 33 */
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.625rem; /* 42 */
+  --text-3xl--line-height: 1.1;
+  --text-4xl: 3.25rem; /* 52 */
+  --text-4xl--line-height: 1.1;
+  --text-5xl: 4.125rem; /* 66 */
+  --text-5xl--line-height: 1.04;
+  --text-6xl: 5.125rem; /* 82 */
+  --text-6xl--line-height: 1.02;
+
+  --radius-control: 8px;
+  --radius-media: 16px;
+
+  --shadow-menu: 0 12px 32px -8px rgb(12 27 46 / 0.18), 0 2px 6px rgb(12 27 46 / 0.06);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--color-mist);
+    scroll-padding-top: 6rem; /* the sticky header never covers a section you jump to */
+    color: var(--color-slate);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    font-feature-settings: "kern";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-blue); color: #fff; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-ink :focus-visible { outline-color: var(--color-sky); }
+}
+
+/* ---------- Utilities ---------- */
+@utility container-site {
+  width: 100%;
+  max-width: calc(1240px + 2 * 2rem);
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+@utility section-y {
+  padding-block: 5rem;
+  @media (width >= 64rem) { padding-block: 8rem; }
+}
+@utility display-tight {
+  letter-spacing: -0.02em;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Text link: underline that thickens on hover */
+@utility link {
+  color: var(--color-blue);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 160ms var(--ease-out-quart);
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+
+/* ---------- The hero set: one orchestrated moment, 600 ms in all ---------- */
+.hero-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero-line > span { display: block; animation: hero-rise 420ms var(--ease-out-quart) both; }
+.hero-line:nth-child(2) > span { animation-delay: 60ms; }
+.hero-line:nth-child(3) > span { animation-delay: 120ms; }
+.hero-after { animation: hero-nudge 300ms ease-out 180ms both; }
+.hero-photo { animation: hero-photo 420ms var(--ease-out-quart) 180ms both; }
+/* The desktop loop sits over the photo and fades in only once frames are playing. */
+.hero-video { opacity: 0; transition: opacity 600ms ease-out; }
+.hero-video.is-playing { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none !important; } }
+
+/* Phones: the three phrases are wider than the screen at 40 px, so the headline flows
+   naturally and fades in as one piece instead of rising line by line. */
+@media (width < 40rem) {
+  .hero-line, .hero-line > span { display: inline; animation: none; }
+  .hero-title { animation: hero-nudge 360ms ease-out both; }
+}
+
+@keyframes hero-rise { from { transform: translateY(105%); } to { transform: none; } }
+/* Movement only, no fade: text that starts invisible would delay the largest paint. */
+@keyframes hero-nudge { from { transform: translateY(10px); } to { transform: none; } }
+@keyframes hero-photo { from { transform: translateY(32px); } to { transform: none; } }
+
+/* Hero: a teal stroke draws under "keeps working" once the lines have risen. */
+.hero-mark { position: relative; white-space: nowrap; }
+.hero-mark svg {
+  position: absolute; left: -0.02em; bottom: 0.02em;
+  width: calc(100% + 0.04em); height: 0.18em; overflow: visible;
+}
+.hero-mark path {
+  fill: none; stroke: var(--color-sky); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: mark-draw 700ms var(--ease-out-quart) 560ms both;
+}
+@keyframes mark-draw { to { stroke-dashoffset: 0; } }
+
+/* Moving between pages: the new page settles in (never on the first load). */
+.page-in { animation: page-in 380ms var(--ease-out-quart) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Desktop nav: a teal line grows under the hovered link and stays under the current page. */
+.nav-link { position: relative; display: inline-block; padding-block: 0.25rem; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: var(--color-sky); transform: scaleX(0); transform-origin: left;
+  transition: transform 240ms var(--ease-out-quart);
+}
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Services rows: a blue rule runs across the top of the row you are on. */
+.services-row::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+  background: var(--color-blue); transform: scaleX(0); transform-origin: left;
+  transition: transform 360ms var(--ease-out-quart);
+}
+.services-row:hover::before, .services-row:focus-within::before { transform: scaleX(1); }
+
+/* ---------- Scroll: a few moments, all CSS, none of them on the main thread ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* The header is sticky; a hairline fades in under it over the first 80 px of scroll. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-rule linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 80px;
+  }
+}
+@keyframes header-rule {
+  from { box-shadow: 0 1px 0 0 transparent; }
+  to { box-shadow: 0 1px 0 0 var(--color-line); }
+}
+
+/* The three CRM screens start gathered on the first and fan out into their steps as the
+   section scrolls into view. Tied to scroll position, so it plays back if you scroll up.
+   Browsers without scroll timelines (Firefox today) show the finished layout. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .crm-fan { view-timeline-name: --crm-fan; }
+    .crm-fan > :nth-child(2),
+    .crm-fan > :nth-child(3) {
+      animation: linear both;
+      animation-timeline: --crm-fan;
+      animation-range: entry 0% cover 45%;
+    }
+    .crm-fan > :nth-child(2) { animation-name: fan-2; }
+    .crm-fan > :nth-child(3) { animation-name: fan-3; }
+  }
+}
+@keyframes fan-2 { from { transform: translate(-7.5%, -26%); } to { transform: none; } }
+@keyframes fan-3 { from { transform: translate(-16%, -55%); } to { transform: none; } }
+
+/* ---------- Services list: a custom cursor that says "open this" (mouse and trackpad only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .services-index a { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2244%22%20viewBox%3D%220%200%2044%2044%22%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2221%22%20fill%3D%22%23006BBF%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22/%3E%3Cpath%20d%3D%22M16%2028%2028%2016M18.5%2016H28v9.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 22 22, pointer; }
+}
+
+/* ---------- Process diagram ---------- */
+/* Node centres: phones at x = 5px of the 2.5rem gutter; desktop on a line 7px below the top. */
+.process { --node: 13px; }
+.process-node {
+  position: absolute;
+  left: calc(-2.5rem + 5px - var(--node) / 2 + 0.5px);
+  top: 0.35rem;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 999px;
+  border: 1.5px solid var(--color-blue);
+  background: var(--color-mist);
+}
+.process-node--launch { background: var(--color-blue); }
+.process-node--after { border-color: var(--color-sky); background: var(--color-sky); }
+
+.process-line { position: absolute; display: none; background: var(--color-line); }
+/* phones: each step draws the segment down to the next one; teal from launch on, and the
+   last segment runs on past the final step */
+.process-step::after {
+  content: "";
+  position: absolute;
+  left: calc(-2.5rem + 5px);
+  top: calc(0.35rem + var(--node));
+  height: calc(100% + 2.5rem - var(--node));
+  width: 1px;
+  background: var(--color-line);
+}
+.process-step--teal::after { width: 2px; left: calc(-2.5rem + 4.5px); background: var(--color-sky); }
+.process-step:last-child::after { height: calc(100% + 5rem); }
+
+@media (width >= 64rem) {
+  .process-step::after { display: none; }
+  .process-line { display: block; }
+  .process-node { left: 0; top: calc(7px - var(--node) / 2 - 3.5rem); }
+  /* desktop: horizontal line across the top, from the first node to the launch node (column 5 of 6) */
+  .process-line--before { top: 7px; left: 0; height: 1px; width: calc((100% + 1.5rem) * 4 / 6); transform-origin: left; }
+  .process-line--after {
+    top: 6.5px; height: 2px; background: var(--color-sky);
+    left: calc((100% + 1.5rem) * 4 / 6);
+    /* run on past the last step to the right edge of the window */
+    width: calc(100% - (100% + 1.5rem) * 4 / 6 + (100vw - 100%) / 2);
+    transform-origin: left;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .process { view-timeline-name: --process; }
+    .process-line--before, .process-line--after {
+      animation: line-grow-x linear both;
+      animation-timeline: --process;
+    }
+    .process-line--before { animation-range: entry 20% cover 45%; }
+    .process-line--after { animation-range: cover 40% cover 65%; }
+  }
+}
+@keyframes line-grow-x { from { transform: scaleX(0); } to { transform: none; } }
+
+/* ---------- Logo motif: line-drawn bird and shoal ---------- */
+.shoal-bird, .shoal-fish {
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.shoal-bird { stroke: var(--color-blue); }
+.shoal-fish { stroke: var(--color-sky); transform-box: fill-box; transform-origin: center; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .shoal { view-timeline-name: --shoal; }
+    .shoal-bird {
+      stroke-dasharray: 1;
+      animation: shoal-draw linear both;
+      animation-timeline: --shoal;
+      animation-range: entry 0% cover 50%;
+    }
+    .shoal-fish {
+      animation: shoal-swim linear both;
+      animation-timeline: --shoal;
+    }
+  }
+}
+@keyframes shoal-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes shoal-swim {
+  from { transform: translate(calc(var(--dx) * 1.8), calc(var(--dy) * 1.8)) rotate(var(--rot)); opacity: 0; }
+  35% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Large photos open from a slightly inset frame as they scroll in (not the LCP photo). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-reveal { animation: photo-open linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .photo-reveal img { animation: photo-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes photo-open { from { clip-path: inset(6% 4% round var(--radius-media)); } to { clip-path: inset(0 round var(--radius-media)); } }
+@keyframes photo-settle { from { transform: scale(1.08); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

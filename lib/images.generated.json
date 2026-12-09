@@ -1,0 +1,264 @@
+{
+  "hero-workspace": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2346
+    ],
+    "placeholder": false
+  },
+  "hero-workspace-square": {
+    "width": 1500,
+    "height": 1500,
+    "widths": [
+      480,
+      800,
+      1200,
+      1500
+    ],
+    "placeholder": false
+  },
+  "intro-whiteboard": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "placeholder": false
+  },
+  "crm-device-dashboard": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2271
+    ],
+    "placeholder": false
+  },
+  "crm-sales-office": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "about-studio": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2346
+    ],
+    "placeholder": false
+  },
+  "contact-city": {
+    "width": 2400,
+    "height": 1000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "placeholder": false
+  },
+  "service-web": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "service-custom-software": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "service-mobile": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "service-design": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "service-ecommerce": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "service-transformation": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "service-api": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "service-consulting": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": false
+  },
+  "industry-real-estate": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1800
+    ],
+    "placeholder": false
+  },
+  "industry-retail": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "industry-healthcare": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "industry-education": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "industry-manufacturing": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "industry-logistics": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "industry-finance": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "industry-hospitality": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      800
+    ],
+    "placeholder": true
+  },
+  "crm-dashboard": {
+    "width": 1899,
+    "height": 867,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1899
+    ],
+    "placeholder": false
+  },
+  "crm-properties": {
+    "width": 1899,
+    "height": 847,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1899
+    ],
+    "placeholder": false
+  },
+  "crm-leads-board": {
+    "width": 1899,
+    "height": 853,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1899
+    ],
+    "placeholder": false
+  }
+}
