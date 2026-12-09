@@ -221,8 +221,8 @@
   border: 1.5px solid var(--color-blue);
   background: var(--color-mist);
 }
-.process-node--launch { background: var(--color-blue); }
-.process-node--after { border-color: var(--color-sky); background: var(--color-sky); }
+.process-node--launch { border-width: 2px; }
+.process-node--after { border-color: var(--color-sky); }
 
 .process-line { position: absolute; display: none; background: var(--color-line); }
 /* phones: each step draws the segment down to the next one; teal from launch on, and the
@@ -246,7 +246,7 @@
   /* desktop: horizontal line across the top, from the first node to the launch node (column 5 of 6) */
   .process-line--before { top: 7px; left: 0; height: 1px; width: calc((100% + 1.5rem) * 4 / 6); transform-origin: left; }
   .process-line--after {
-    top: 6.5px; height: 2px; background: var(--color-sky);
+    top: 6.5px; height: 2px; background: rgb(0 190 175 / 0.3);
     left: calc((100% + 1.5rem) * 4 / 6);
     /* run on past the last step to the right edge of the window */
     width: calc(100% - (100% + 1.5rem) * 4 / 6 + (100vw - 100%) / 2);
@@ -254,18 +254,49 @@
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .process { view-timeline-name: --process; }
-    .process-line--before, .process-line--after {
-      animation: line-grow-x linear both;
-      animation-timeline: --process;
-    }
-    .process-line--before { animation-range: entry 20% cover 45%; }
-    .process-line--after { animation-range: cover 40% cover 65%; }
-  }
+
+/* Interactive layer: the fill behind the swimmer, the swimmer itself, and step states. */
+.process-fill { position: absolute; z-index: 1; pointer-events: none; border-radius: 2px;
+  left: calc(var(--x0) - 1px); top: var(--y0); width: 2px; height: var(--fh);
+  background: linear-gradient(180deg, var(--color-blue), var(--color-sky));
+  transition: height 220ms var(--ease-out-quart), width 220ms var(--ease-out-quart); }
+@media (width >= 64rem) {
+  .process-fill { left: var(--x0); top: calc(var(--y0) - 1px); height: 2px; width: var(--fw);
+    background: linear-gradient(90deg, var(--color-blue), var(--color-blue) 60%, var(--color-sky)); }
 }
-@keyframes line-grow-x { from { transform: scaleX(0); } to { transform: none; } }
+.process-node { z-index: 2; transition: background-color 250ms, border-color 250ms, transform 300ms var(--ease-out-quart), box-shadow 300ms; }
+.process-step.is-reached .process-node { background: var(--color-blue); }
+.process-step.is-reached .process-node--after { background: var(--color-sky); }
+.process-step.is-active .process-node { transform: scale(1.45); box-shadow: 0 0 0 6px rgb(0 107 191 / 0.12); }
+.process-step.is-active .process-node--after { box-shadow: 0 0 0 6px rgb(0 190 175 / 0.18); }
+
+.process-swimmer { position: absolute; z-index: 3; left: var(--fx); top: var(--fy); width: 0; height: 0; pointer-events: none;
+  transition: left 220ms var(--ease-out-quart), top 220ms var(--ease-out-quart); }
+.process.is-pointing .process-swimmer, .process.is-pointing .process-fill { transition-duration: 650ms; }
+.process-fish, .process-bird { position: absolute; left: 0; top: 0; max-width: none; transition: opacity 250ms, transform 350ms var(--ease-out-quart); }
+/* the fish faces along the line: right on desktop, down on phones; it sits just behind the point it has reached */
+.process-fish { width: 40px; height: 16px; color: var(--color-blue); filter: drop-shadow(0 2px 4px rgb(0 107 191 / 0.3)); opacity: calc(1 - var(--flight));
+}
+.process-bird { width: 46px; height: auto; filter: drop-shadow(0 4px 8px rgb(0 107 191 / 0.25)); opacity: var(--flight);
+  transform: translate(-50%, -50%) translate(0, -22px) scale(calc(0.5 + var(--flight) * 0.5)) rotate(calc(-30deg + var(--flight) * 30deg)); }
+@media (width < 64rem) {
+  .process-fish { transform: translate(-50%, -50%) translateY(-22px) rotate(-90deg); }
+  .process-bird { transform: translate(-50%, -50%) translate(26px, 0) scale(calc(0.5 + var(--flight) * 0.5)); }
+}
+@media (width >= 64rem) {
+  .process-fish { transform: translate(-50%, -50%) translateX(-24px) scaleX(-1); }
+  .process-bird { transform: translate(-50%, -50%) translate(6px, -32px) scale(calc(0.5 + var(--flight) * 0.5)) rotate(calc(-25deg + var(--flight) * 25deg)); }
+}
+
+.process-step > :not(.process-node) { transition: opacity 300ms, color 250ms, transform 300ms var(--ease-out-quart); }
+.process-no { display: inline-block; color: #9aa8b5; }
+.process-step.is-reached .process-no { color: var(--color-blue); }
+.process-step--teal.is-reached .process-no { color: #00897e; }
+.process-step.is-active .process-name { color: var(--color-blue); transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) { .process-step { cursor: default; } }
+@media (prefers-reduced-motion: reduce) {
+  .process-swimmer, .process-fill, .process-fish, .process-bird, .process-node, .process-step > * { transition: none !important; }
+}
 
 /* ---------- Logo motif: line-drawn bird and shoal ---------- */
 .shoal-bird, .shoal-fish {
@@ -306,6 +337,62 @@
 }
 @keyframes photo-open { from { clip-path: inset(6% 4% round var(--radius-media)); } to { clip-path: inset(0 round var(--radius-media)); } }
 @keyframes photo-settle { from { transform: scale(1.08); } to { transform: none; } }
+
+/* ---------- Added Dec 2026: brand shoal section and light scroll effects ---------- */
+/* ---------- Reading progress: a teal line along the top of the window ---------- */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress { display: block; position: fixed; z-index: 60; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, var(--color-blue), var(--color-sky)); transform-origin: left;
+      animation: grow-x linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Headings and rows ease up as they come into view ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section h2, .reveal {
+      animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+    .reveal-rows > * {
+      animation: row-in linear both; animation-timeline: view(); animation-range: entry 0% entry 85%;
+    }
+    .footer-word {
+      animation: word-up linear both; animation-timeline: view(); animation-range: entry 10% cover 40%;
+    }
+    .footer-word { animation-range: entry calc(10% + var(--i) * 6%) cover calc(35% + var(--i) * 6%); }
+  }
+}
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes row-in { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes word-up { from { transform: translateY(105%); } to { transform: none; } }
+
+/* ---------- Brand section: the live shoal ---------- */
+.brand-aurora { position: absolute; inset: -20%; pointer-events: none; opacity: 0.9;
+  background:
+    radial-gradient(40% 35% at 75% 40%, rgb(0 107 191 / 0.35), transparent 70%),
+    radial-gradient(35% 30% at 60% 75%, rgb(0 190 175 / 0.22), transparent 70%);
+  animation: aurora 16s ease-in-out infinite alternate; }
+@keyframes aurora { from { transform: translate(-3%, 2%) rotate(-4deg); } to { transform: translate(4%, -3%) rotate(5deg); } }
+.shoal-canvas canvas { cursor: crosshair; }
+.shoal-btn { border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.25); padding: 0.4rem 0.95rem;
+  font-size: var(--text-xs); color: #fff; background: rgb(255 255 255 / 0.06); transition: background-color 150ms, border-color 150ms; }
+.shoal-btn:hover { background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.5); }
+
+/* ---------- Buttons: a light sweep on hover ---------- */
+.btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
+.btn-sheen::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-110%); transition: transform 600ms var(--ease-out-quart); }
+.btn-sheen:hover::after { transform: translateX(110%); }
+.btn-sheen { z-index: 0; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-aurora { animation: none !important; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

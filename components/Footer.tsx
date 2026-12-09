@@ -73,7 +73,12 @@ export function Footer() {
       {/* The tagline, set large in the display face */}
       <div className="container-site overflow-hidden pb-10 lg:pb-14">
         <p className="display-tight font-display text-[clamp(2.75rem,0.5rem+6.6vw,7.5rem)] font-bold leading-[0.95] text-white">
-          {site.tagline}
+          {site.tagline.split(" ").map((w, i) => (
+            <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <span className="footer-word inline-block" style={{ ["--i" as string]: i }}>{w}</span>
+              {"\u00a0"}
+            </span>
+          ))}
         </p>
       </div>
 

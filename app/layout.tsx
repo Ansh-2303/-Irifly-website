@@ -58,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <div className="scroll-progress" aria-hidden="true" />
         <Header />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

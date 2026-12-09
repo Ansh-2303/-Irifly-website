@@ -6,6 +6,7 @@ import { ServicesIndex } from "@/components/ServicesIndex";
 import { ProcessDiagram } from "@/components/ProcessDiagram";
 import { ShoalMotif } from "@/components/ShoalMotif";
 import { HeroVideo } from "@/components/HeroVideo";
+import { BrandSection } from "@/components/BrandSection";
 import { WhySection } from "@/components/WhySection";
 import { crmFacts, industries, techSummary } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -126,7 +127,7 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col lg:col-span-4 lg:col-start-9">
-              <ol className="border-b border-white/10">
+              <ol className="reveal-rows border-b border-white/10">
                 {crmFacts.map((fact, i) => (
                   <li key={fact} className="grid grid-cols-[2.5rem_1fr] border-t border-white/10 py-6">
                     <span className="tabular font-display text-sky" aria-hidden="true">
@@ -167,7 +168,7 @@ export default function Home() {
               the ones we use in production.
             </p>
           </div>
-          <dl className="mt-12 grid gap-x-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12">
+          <dl className="reveal-rows mt-12 grid gap-x-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12">
             {techSummary.map(([cat, list], i) => (
               <div
                 key={cat}
@@ -214,7 +215,7 @@ export default function Home() {
                   <th scope="col">What we build there</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="reveal-rows">
                 {industries.map(([name, what], i) => (
                   <tr key={name} className="flex flex-col border-t border-line py-5 align-top sm:table-row sm:py-0">
                     <th
@@ -247,7 +248,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Rule />
+      <BrandSection />
       <ContactSection />
     </>
   );

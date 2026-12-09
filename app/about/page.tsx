@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactSection } from "@/components/ContactSection";
 import { Photo } from "@/components/Photo";
 import { WhySection } from "@/components/WhySection";
+import { BrandSection } from "@/components/BrandSection";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -38,6 +39,8 @@ export default function AboutPage() {
       </section>
 
       <WhySection />
+
+      <BrandSection />
 
       <ContactSection />
     </>
