@@ -26,6 +26,8 @@ export const site = {
     home: "https://crm.irifly.com",
     pricing: "https://crm.irifly.com/#pricing",
     login: "https://crm.irifly.com/login",
+    // Five clickable design concepts for the CRM, hosted separately at irifly.com/product/
+    designs: "https://irifly.com/product/",
   },
 };
 

@@ -149,6 +149,10 @@ export default function Home() {
               <p className="mt-5">
                 Plans from ₹1,999 a month.
               </p>
+              <a href={site.crm.designs} className="group mt-8 inline-flex items-center gap-2 font-medium text-sky underline-offset-4 hover:underline">
+                Browse five clickable CRM design concepts
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </a>
             </div>
           </div>
         </div>

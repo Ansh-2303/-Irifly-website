@@ -62,6 +62,11 @@ export default function IriflyCrmPage() {
               </a>
             </div>
           </div>
+          <p className="mt-6">
+            <a href={site.crm.designs} className="link">
+              Browse five clickable design concepts for the CRM
+            </a>
+          </p>
           <Photo
             name="crm-device-dashboard"
             alt="A laptop on a site office table showing the Irifly CRM dashboard, with a safety helmet and drawings beside it and a tower under construction outside"
@@ -216,6 +221,13 @@ export default function IriflyCrmPage() {
             </a>
           </div>
           <p className="mt-6">
+            Want to see where the design is heading?{" "}
+            <a href={site.crm.designs} className="link">
+              Try the five clickable design concepts
+            </a>
+            .
+          </p>
+          <p className="mt-3">
             Already a customer?{" "}
             <a href={site.crm.login} className="link">
               Sign in
